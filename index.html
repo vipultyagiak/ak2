@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* Blurred background image */
+.bg {
+  position: fixed;
+  inset: 0;
+  background-image: url("angel.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(14px) brightness(0.75);
+  transform: scale(1.1);
+  z-index: -2;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(255,230,239,0.75), rgba(142,59,111,0.9));
+  z-index: -1;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  background: linear-gradient(135deg, #fff5fa, #ffe3ee);
+  padding: 40px 30px;
+  border-radius: 30px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  color: #7a1f4b;
+}
+
+p {
+  color: #5a3a4a;
+  min-height: 28px;
+}
+
+.buttons {
+  position: relative;
+  height: 150px;
+  margin-top: 30px;
+}
+
+button {
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yes {
+  background: linear-gradient(135deg, #ff4f8b, #ff7fb0);
+  color: white;
+  box-shadow: 0 10px 30px rgba(255,79,139,0.5);
+}
+
+#yes:hover { transform: scale(1.08); }
+
+#no {
+  position: absolute;
+  background: white;
+  color: #7a1f4b;
+  border: 2px solid #ff7fb0;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  color: #ff4f8b;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Popup */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.popup-content {
+  background: linear-gradient(135deg, #fff0f6, #ffe6ef);
+  padding: 35px 30px;
+  border-radius: 25px;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+  animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.popup h2 {
+  font-family: 'Playfair Display', serif;
+  color: #7a1f4b;
+}
+
+.letter {
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-line;
+  text-align: left;
+  margin-top: 15px;
+  min-height: 160px;
+}
+
+.close {
+  margin-top: 20px;
+  background: #ff4f8b;
+  color: white;
+  padding: 10px 25px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+}
+
+/* Ending screen */
+.end {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #ffb6cf, #7a1f4b);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: white;
+  z-index: 10;
+}
+
+.end h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  text-align: center;
+}
+
+.initials {
+  font-size: 60px;
+  font-family: 'Playfair Display', serif;
+  margin-top: 10px;
+  text-shadow:
+    0 0 15px rgba(255,255,255,0.8),
+    0 0 30px rgba(255,182,207,0.8);
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<div class="container">
+  <div class="card">
+    <h1>Angel 💕</h1>
+    <p id="text">Will you be my Valentine?</p>
+
+    <div class="buttons">
+      <button id="yes">Yes 💖</button>
+      <button id="no">No 🙈</button>
+    </div>
+  </div>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h2>My Letter 💌</h2>
+    <div class="letter" id="letter"></div>
+    <button class="close" onclick="showEnding()">Continue 💕</button>
+  </div>
+</div>
+
+<div class="end" id="end">
+  <h2>Forever starts today<br><span style="font-size:18px;">~ 17-09-23</span></h2>
+  <div class="initials">V 💖</div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/03/audio_6b6c6a9bfa.mp3">
+</audio>
+
+<audio id="typeSound">
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_7c3fa8f88f.mp3">
+</audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const text = document.getElementById("text");
+const popup = document.getElementById("popup");
+const letterBox = document.getElementById("letter");
+const music = document.getElementById("music");
+const typeSound = document.getElementById("typeSound");
+
+const teasing = [
+  "Angel… almost 😏",
+  "Your heart knows 💗",
+  "Running again? 😄",
+  "Destiny says YES ✨"
+];
+
+const letterText =
+`Angel,
+
+Some people arrive quietly and still change everything.
+You are that kind of person.
+
+With you, simple moments feel warmer
+and ordinary days feel lighter.
+
+This isn’t about one day.
+It’s about choosing you — again and again.
+
+So today, I choose you.
+And I hope this is just the beginning. 💖`;
+
+let index = 0;
+
+noBtn.style.left = "55%";
+noBtn.style.top = "70%";
+
+noBtn.addEventListener("mouseenter", () => {
+  noBtn.style.left = Math.random() * 60 + "%";
+  noBtn.style.top = Math.random() * 60 + "%";
+  text.textContent = teasing[Math.floor(Math.random() * teasing.length)];
+});
+
+document.getElementById("yes").addEventListener("click", () => {
+  text.innerHTML = "Yayyy 💖<br>You said YES!";
+  music.play();
+  startHearts();
+  setTimeout(() => popup.style.display = "flex", 800);
+  typeLetter();
+});
+
+function typeLetter() {
+  if (index < letterText.length) {
+    letterBox.textContent += letterText.charAt(index);
+    typeSound.currentTime = 0;
+    typeSound.play();
+    index++;
+    setTimeout(typeLetter, 40);
+  }
+}
+
+function startHearts() {
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💕";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+}
+
+function showEnding() {
+  popup.style.display = "none";
+  document.getElementById("end").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
